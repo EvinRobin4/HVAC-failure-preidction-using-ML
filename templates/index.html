@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HVAC Failure Prediction</title>
+    <style>
+        body { font-family: Arial; background-color: #f4f4f4; padding: 50px; }
+        form { background: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; }
+        input { width: 100%; padding: 8px; margin: 8px 0; }
+        button { padding: 10px 15px; background-color: #007BFF; color: white; border: none; cursor: pointer; }
+        .result { text-align: center; margin-top: 20px; font-size: 18px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">HVAC Failure Prediction</h2>
+    <form method="POST">
+        <label>Temperature:</label>
+        <input type="number" step="any" name="temperature" required>
+
+        <label>Pressure:</label>
+        <input type="number" step="any" name="pressure" required>
+
+        <label>Vibration:</label>
+        <input type="number" step="any" name="vibration" required>
+
+        <label>Humidity:</label>
+        <input type="number" step="any" name="humidity" required>
+
+        <label>Current Load:</label>
+        <input type="number" step="any" name="current_load" required>
+
+        <label>Motor Speed:</label>
+        <input type="number" step="any" name="motor_speed" required>
+
+        <label>Oil Level:</label>
+        <input type="number" step="any" name="oil_level" required>
+
+        <label>Failure Now (0 or 1):</label>
+        <input type="number" step="1" min="0" max="1" name="failure_now" required>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">{{ prediction }}</div>
+    {% if probability %}
+    <div class="result">{{ probability }}</div>
+    {% endif %}
+    {% endif %}
+</body>
+</html>
